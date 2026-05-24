@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: newai-frontend
+  labels:
+    app: newai-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: newai-frontend
+  template:
+    metadata:
+      labels:
+        app: newai-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: REGION-docker.pkg.dev/PROJECT_ID/REPO/newai-frontend:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  labels:
+    app: newai-frontend
+spec:
+  selector:
+    app: newai-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: LoadBalancer

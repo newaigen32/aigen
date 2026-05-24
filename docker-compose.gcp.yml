@@ -1,0 +1,7 @@
+# GCP VM: expose on all interfaces
+#   docker compose -f docker-compose.yml -f docker-compose.gcp.yml up -d --build
+
+services:
+  frontend:
+    ports:
+      - "0.0.0.0:3000:80"

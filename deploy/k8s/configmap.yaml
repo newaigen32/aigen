@@ -1,0 +1,7 @@
+# Optional app config (no auth required for basic chat)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: newai-config
+data:
+  APP_NAME: "newai"
