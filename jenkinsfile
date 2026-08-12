@@ -5,7 +5,7 @@ node('ubuntu-agent') {
 
         git(
             branch: 'sonarqube-dev',
-            credentialsId: 'aigen',
+            credentialsId: 'ubuntu-jenkins',
             url: 'https://github.com/newaigen32/aigen.git'
         )
     }
