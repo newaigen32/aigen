@@ -1,4 +1,4 @@
-node('ubuntu-agent') {
+node('jenkins') {
 
     stage('Clone Repo') {
         cleanWs()
