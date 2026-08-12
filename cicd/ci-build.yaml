@@ -1,0 +1,30 @@
+version: "1"
+
+pipeline:
+  name: aigen-ci
+
+  stages:
+
+    - name: install-npm
+      type: shell
+      workingDirectory: frontend
+      commands:
+        - npm install
+
+    - name: install-python-requirements
+      type: shell
+      workingDirectory: backend
+      commands:
+        - python3 -m venv .venv
+        - .venv/bin/python -m pip install --upgrade pip
+        - .venv/bin/pip install -r requirements.txt
+
+    - name: sonarqube-analysis
+      type: sonarqube
+      commands:
+        - sonar-scanner
+
+    - name: quality-gate
+      type: quality-gate
+      timeoutMinutes: 5
+      abortPipeline: true
