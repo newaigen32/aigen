@@ -28,3 +28,9 @@ pipeline:
       type: quality-gate
       timeoutMinutes: 5
       abortPipeline: true
+
+    - name: docker-build
+      type: shell
+      workingDirectory: .
+      commands:
+        - docker compose -f docker-compose.yml build
